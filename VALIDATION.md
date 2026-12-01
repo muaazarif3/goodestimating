@@ -24,3 +24,14 @@ Environment: Windows, Node 24.18.0, npm 11.16.0, Next.js 16.4.6, React 19.3.1. E
 - Production URL inventory and needed 301 redirects must be reviewed before replacing the live website. No production deployment, DNS changes or remote Git push performed.
 
 Local production preview: http://127.0.0.1:3000/ while the preview process remains running. Restart using `npm start`; use `npm run dev` for live editing. Screenshot: `qa-output/homepage.jpg` (local, ignored by Git).
+
+## Homepage refresh validation
+
+- Reviewed both supplied DOCX documents, the full SEO Blueprint PDF and HTML demo from Downloads. Used their relevant layout/content guidance; omitted unsupported metrics, testimonials, fixed pricing, turnaround promises and sample claims.
+- Refreshed the homepage and shared navigation; existing inner-page route files remain unchanged. Hero panel points to one final enquiry form. Notes are now optional in the shared form.
+- Final production build, TypeScript and lint checks passed.
+- HTTP checks passed for all five routes, internal links and homepage anchors. Each page has one H1 and its self-canonical. Homepage title/description, Organization and WebSite structured data, eight server-rendered FAQs and one form were verified. Sitemap contains five routes; unknown paths return 404. Preview remains noindex with robots disallow.
+- Homepage inspected at 375, 768 and 1440 pixels with no horizontal overflow. Mobile menu, Escape/focus behavior and enquiry anchor checked. Mechanical page also checked at desktop width after shared navigation changes. The final all-route responsive repeat was interrupted by a browser navigation timeout; no new all-route responsive pass is claimed here.
+- Form checks passed for empty required fields, missing trade, unsafe document links, valid encoded email draft with optional notes blank, and successful copy feedback. No email was sent.
+- Actual logo, approved sample files, confirmed delivery formats and a server email provider remain owner inputs. Existing text wordmark and honest email-draft flow remain in use. No deployment or DNS changes.
+- Current screenshot: `qa-output/homepage-refresh.jpg`. Preview: http://127.0.0.1:3000/ while `npm start` remains running.

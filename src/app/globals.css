@@ -205,7 +205,7 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  min-height: 104px;
+  min-height: 82px;
 }
 .wordmark {
   display: inline-block;
@@ -231,7 +231,7 @@ section[id] {
 }
 .desktop-nav {
   display: flex;
-  gap: 29px;
+  gap: 23px;
   margin-left: auto;
 }
 .desktop-nav a {
@@ -1344,5 +1344,106 @@ legend {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+/* Shared navigation additions; the header stays in normal flow. */
+.utility-bar {
+  background: var(--purple);
+  color: white;
+}
+.utility-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 36px;
+  font-size: 0.74rem;
+}
+.utility-inner > span {
+  margin-right: auto;
+  color: #e1d8e6;
+}
+.utility-inner a {
+  text-decoration: none;
+  padding-block: 7px;
+}
+.utility-inner a:hover {
+  text-decoration: underline;
+}
+.footer-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 30px;
+}
+.footer-navigation a {
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding-block: 7px;
+}
+.footer-navigation a:hover {
+  text-decoration: underline;
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .header-cta {
+    margin-left: auto;
+  }
+  .mobile-nav summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 12px 0;
+  }
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav summary span {
+    margin-left: 8px;
+  }
+  .mobile-nav nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 20px #30203f12;
+    padding: 18px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .mobile-nav nav a {
+    padding: 10px 0;
+    text-decoration: none;
+  }
+}
+@media (max-width: 600px) {
+  .utility-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 10px;
+    padding-block: 4px;
+    font-size: 0.68rem;
+  }
+  .utility-inner > span {
+    display: none;
+  }
+  .header-inner {
+    min-height: 74px;
+  }
+  .mobile-nav nav {
+    padding-inline: 20px;
   }
 }

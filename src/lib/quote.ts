@@ -14,12 +14,11 @@ export function prepareQuote(data: FormData) {
   if (
     !name ||
     !location ||
-    !notes ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     !trades.length
   )
     throw new Error(
-      "Enter your name, a valid email, project location, at least one trade and project notes.",
+      "Enter your name, a valid email, project location and at least one trade.",
     );
   const link = read("plans");
   if (link) {

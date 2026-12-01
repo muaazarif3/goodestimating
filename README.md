@@ -15,6 +15,8 @@ Open http://localhost:3000. For a production preview, run `npm run build` follow
 
 ## Editing
 
+- `src/content/homepage.ts`: homepage services, trades, process and FAQs. `src/app/homepage.css` contains the homepage-specific layout.
+- `src/content/navigation.ts`: shared desktop, mobile and footer navigation, including homepage section links.
 - `src/content/business.ts`: confirmed business facts, software, sample email and live route inventory.
 - `src/content/services.ts`: typed, trade-specific service content. `src/components/service-page.tsx` is the reusable layout; add separate route files and original content for future Electrical, Plumbing and MEP pages.
 - `src/components/shared.tsx`: shared navigation, footer, FAQ, CTA and decorative drawing. Drawing is purely decorative and is not an estimate or client sample.
@@ -23,6 +25,8 @@ Open http://localhost:3000. For a production preview, run `npm run build` follow
 - `public/brand/README.md`: exact asset path and instructions for the missing owner-supplied logo. Temporary text wordmark only.
 
 ## Quote preparation
+
+The homepage has an enquiry preparation panel in the hero and one shared form at `#quote`. Name, email, location and at least one trade are required; notes and document link are optional.
 
 No email provider or credentials existed in the repository. The form validates enquiry details, creates an encoded mailto draft and displays a copyable summary. **It does not send email.** The visitor must open and send the draft in an email application, or copy the summary and email `info@goodestimatings.com`. Long mailto links may exceed an email application's limits; the copyable summary remains available. Browser clipboard failures have a manual selection fallback. The quote page also supplies a direct email option without JavaScript.
 

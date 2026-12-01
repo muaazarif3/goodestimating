@@ -5,7 +5,11 @@ const subscribe = () => () => {};
 export function QuoteForm() {
   // Do not allow a native GET submission to put enquiry details in the URL
   // before hydration or when JavaScript is disabled.
-  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [result, setResult] = useState<{
     summary: string;
     href: string;
@@ -119,11 +123,10 @@ export function QuoteForm() {
         it. You can also attach plans in your email app.
       </p>
       <label>
-        Project notes *
+        Project notes <span>(optional)</span>
         <textarea
           name="notes"
           rows={5}
-          required
           maxLength={3000}
           placeholder="Tell us the scope, available documents and whether you need quantities, costs or both."
         />

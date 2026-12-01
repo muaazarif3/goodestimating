@@ -1,6 +1,7 @@
 import { MobileNav } from "./mobile-nav";
 import Link from "next/link";
 import { business, sampleHref } from "@/content/business";
+import { navigation } from "@/content/navigation";
 export function Wordmark() {
   return (
     <Link className="wordmark" href="/" aria-label="Good Estimating LLC home">
@@ -14,13 +15,21 @@ export function Wordmark() {
 export function Header() {
   return (
     <header className="header">
+      <div className="utility-bar">
+        <div className="container utility-inner">
+          <span>Estimating support for US contractors</span>
+          <a href={business.tel}>{business.phone}</a>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </div>
+      </div>
       <div className="container header-inner">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/#services">Services</Link>
-          <Link href="/mechanical-estimating-services/">Mechanical</Link>
-          <Link href="/about/">About</Link>
-          <Link href="/contact/">Contact</Link>
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <Link className="button header-cta" href="/get-a-quote/">
           Request a Quote <span aria-hidden="true">↗</span>
@@ -60,6 +69,19 @@ export function Footer() {
           <p className="small">Mailing / virtual address; no walk-in office.</p>
         </div>
       </div>
+      <nav
+        className="container footer-navigation"
+        aria-label="Footer navigation"
+      >
+        <Link href="/#services">Services</Link>
+        <Link href="/mechanical-estimating-services/">
+          Mechanical estimating
+        </Link>
+        <Link href="/#pricing">Project pricing</Link>
+        <Link href="/about/">About</Link>
+        <Link href="/contact/">Contact</Link>
+        <Link href="/get-a-quote/">Request a Quote</Link>
+      </nav>
       <div className="container footer-bottom">
         <span>
           © {new Date().getFullYear()} {business.name}
