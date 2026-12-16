@@ -6,17 +6,19 @@ import { sampleHref } from "@/content/business";
 export function ServicePage({ service }: { service: ServiceContent }) {
   return (
     <>
-      <div className="container">
-        <Breadcrumbs label={service.name} path={`/${service.slug}/`} />
+      <div className="page-hero-band">
+        <div className="container">
+          <Breadcrumbs label={service.name} path={`/${service.slug}/`} />
+        </div>
+        <section className="inner-hero container">
+          <p className="eyebrow">Trade expertise / {service.name}</p>
+          <h1>{service.title}</h1>
+          <p className="lead">{service.intro}</p>
+          <Link className="button" href="/get-a-quote/">
+            Request a Project Quote ↗
+          </Link>
+        </section>
       </div>
-      <section className="inner-hero container">
-        <p className="eyebrow">Trade expertise / {service.name}</p>
-        <h1>{service.title}</h1>
-        <p className="lead">{service.intro}</p>
-        <Link className="button" href="/get-a-quote/">
-          Request a Project Quote ↗
-        </Link>
-      </section>
       <section className="scope-section">
         <div className="container split">
           <div>

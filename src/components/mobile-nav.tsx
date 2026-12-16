@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { navigation } from "@/content/navigation";
+import { sampleHref } from "@/content/business";
+
 export function MobileNav() {
   const details = useRef<HTMLDetailsElement>(null);
   return (
@@ -30,9 +32,11 @@ export function MobileNav() {
             {item.label}
           </Link>
         ))}
+        <Link href="/about/">About</Link>
         <Link href="/mechanical-estimating-services/">
           Mechanical estimating
         </Link>
+        <a href={sampleHref}>View Sample ↗</a>
         <Link href="/get-a-quote/">Request a Quote ↗</Link>
       </nav>
     </details>

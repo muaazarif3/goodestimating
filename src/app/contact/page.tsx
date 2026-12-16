@@ -9,21 +9,23 @@ export const metadata = pageMetadata(
 export default function Page() {
   return (
     <>
-      <div className="container">
-        <Breadcrumbs label="Contact" path="/contact/" />
+      <div className="page-hero-band">
+        <div className="container">
+          <Breadcrumbs label="Contact" path="/contact/" />
+        </div>
+        <section className="inner-hero container">
+          <p className="eyebrow">Let’s talk</p>
+          <h1>
+            A clear scope starts
+            <br />
+            <em>with a conversation.</em>
+          </h1>
+          <p className="lead">
+            Share what you’re bidding, the trades you need and your deadline.
+            We’ll review the requirements for a project-specific quote.
+          </p>
+        </section>
       </div>
-      <section className="inner-hero container">
-        <p className="eyebrow">Let’s talk</p>
-        <h1>
-          A clear scope starts
-          <br />
-          <em>with a conversation.</em>
-        </h1>
-        <p className="lead">
-          Share what you’re bidding, the trades you need and your deadline.
-          We’ll review the requirements for a project-specific quote.
-        </p>
-      </section>
       <section className="container contact-grid">
         <div>
           <p className="eyebrow">Email your plans</p>

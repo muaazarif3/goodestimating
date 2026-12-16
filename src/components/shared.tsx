@@ -1,44 +1,40 @@
-import { MobileNav } from "./mobile-nav";
+import Image from "next/image";
 import Link from "next/link";
+import { DesktopNav } from "./desktop-nav";
+import { MobileNav } from "./mobile-nav";
 import { business, sampleHref } from "@/content/business";
-import { navigation } from "@/content/navigation";
+
 export function Wordmark() {
   return (
     <Link className="wordmark" href="/" aria-label="Good Estimating LLC home">
-      GOOD
-      <span>
-        ESTIMATING <small>LLC</small>
-      </span>
+      <Image
+        src="/brand/good-estimating-logo.png"
+        alt="Good Estimating LLC"
+        width={2400}
+        height={1878}
+        sizes="(max-width: 600px) 96px, 124px"
+        className="brand-logo"
+        priority
+      />
     </Link>
   );
 }
+
 export function Header() {
   return (
     <header className="header">
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span>Estimating support for US contractors</span>
-          <a href={business.tel}>{business.phone}</a>
-          <a href={`mailto:${business.email}`}>{business.email}</a>
-        </div>
-      </div>
       <div className="container header-inner">
         <Wordmark />
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link className="button header-cta" href="/get-a-quote/">
-          Request a Quote <span aria-hidden="true">↗</span>
-        </Link>
+        <DesktopNav />
+        <a className="button header-cta" href={sampleHref}>
+          View Sample
+        </a>
         <MobileNav />
       </div>
     </header>
   );
 }
+
 export function Footer() {
   return (
     <footer>
@@ -91,6 +87,7 @@ export function Footer() {
     </footer>
   );
 }
+
 export function QuoteCTA() {
   return (
     <section className="cta">
@@ -114,6 +111,7 @@ export function QuoteCTA() {
     </section>
   );
 }
+
 export function FAQ({
   items,
 }: {
@@ -133,6 +131,7 @@ export function FAQ({
     </div>
   );
 }
+
 export function Software() {
   return (
     <div className="software container">
@@ -145,6 +144,7 @@ export function Software() {
     </div>
   );
 }
+
 export function Blueprint() {
   return (
     <div className="blueprint" aria-hidden="true">
@@ -176,12 +176,12 @@ export function Blueprint() {
             strokeOpacity=".5"
           />
         </g>
-        <g stroke="#c7ac73" strokeWidth="3">
+        <g className="blueprint-route" strokeWidth="3">
           <path d="M122 145H228V235H392 M228 235v73 M327 235v-85" />
-          <circle cx="122" cy="145" r="7" fill="#30203f" />
-          <circle cx="392" cy="235" r="7" fill="#30203f" />
-          <circle cx="228" cy="308" r="7" fill="#30203f" />
-          <circle cx="327" cy="150" r="7" fill="#30203f" />
+          <circle className="blueprint-node" cx="122" cy="145" r="7" />
+          <circle className="blueprint-node" cx="392" cy="235" r="7" />
+          <circle className="blueprint-node" cx="228" cy="308" r="7" />
+          <circle className="blueprint-node" cx="327" cy="150" r="7" />
         </g>
         <g stroke="currentColor" strokeOpacity=".5">
           <circle cx="460" cy="54" r="16" />

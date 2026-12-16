@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FAQ, Software } from "@/components/shared";
 import { QuoteForm } from "@/components/quote-form";
+import { HeroQuoteForm } from "@/components/hero-quote-form";
+import { EstimateSheet } from "@/components/estimate-sheet";
 import { business, sampleHref } from "@/content/business";
 import {
   coreServices,
@@ -21,63 +23,55 @@ export default function Home() {
   return (
     <div className="homepage">
       <section className="hero home-hero">
-        <div className="container hero-grid">
+        <svg
+          className="hero-waves"
+          viewBox="0 0 1440 720"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-60 440 C 260 560, 560 450, 940 240 C 1160 118, 1340 80, 1520 110 L 1520 760 L -60 760 Z"
+            className="hero-wave-1"
+          />
+          <path
+            d="M-60 545 C 280 650, 620 530, 1020 325 C 1220 225, 1360 190, 1520 215 L 1520 760 L -60 760 Z"
+            className="hero-wave-2"
+          />
+          <path
+            d="M-60 640 C 340 715, 760 630, 1180 495 C 1320 450, 1420 440, 1520 455 L 1520 760 L -60 760 Z"
+            className="hero-wave-3"
+          />
+        </svg>
+
+        <div className="hero-container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">
-              Construction estimating for US contractors
-            </p>
             <h1>
-              Construction Estimating &amp; <em>Material Takeoff Services</em>
+              Construction estimates <em>built for your bid.</em>
             </h1>
-            <p className="lead">
-              Good Estimating LLC provides detailed quantity takeoffs and
-              material and labor cost estimates for US contractors, with a focus
-              on mechanical, electrical, and plumbing scopes.
+            <p className="hero-lead">
+              Get detailed cost estimates, material takeoffs, quantity takeoffs,
+              and bills of quantities for your next project.
             </p>
-            <div className="actions">
-              <a className="button" href="#quote">
-                Request a Project Quote <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link" href="#trades">
-                Explore MEP Services <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <p className="hero-note">
-              Share your drawings, required trades, project location, and bid
-              deadline. We’ll review the scope and confirm the fee,
-              deliverables, and estimated turnaround before work begins.
-            </p>
+            <a className="hero-explore-link" href="#services">
+              Explore Estimating Services <span aria-hidden="true">→</span>
+            </a>
+            <EstimateSheet />
           </div>
-          <aside className="enquiry-panel" aria-labelledby="enquiry-title">
-            <div className="enquiry-heading">
-              <p className="eyebrow">Your project / Our starting point</p>
-              <h2 id="enquiry-title">
-                Let’s define{" "}
-                <br />
-                your estimating scope.
-              </h2>
-            </div>
-            <div className="enquiry-body">
-              <p>Have these details ready:</p>
-              <ul>
-                <li>Your name and email</li>
-                <li>Required trades and project location</li>
-                <li>Drawings or a document link, if available</li>
-                <li>Your bid deadline, if known</li>
-              </ul>
-              <a className="button" href="#quote">
-                Start your enquiry <span aria-hidden="true">↓</span>
-              </a>
-              <p className="small">
-                Prepare an email below, then send it through your email app.
-              </p>
-              <a className="enquiry-email" href={`mailto:${business.email}`}>
-                {business.email}
-              </a>
-            </div>
+
+          <aside
+            className="hero-quote-card"
+            aria-labelledby="enquiry-title"
+          >
+            <h2 id="enquiry-title">Get a Project Quote</h2>
+            <p className="hero-quote-sub">
+              Tell us what you’re bidding and upload your plans if you have
+              them.
+            </p>
+            <HeroQuoteForm />
           </aside>
         </div>
       </section>
+
       <div className="capability-strip">
         <ul className="container" aria-label="Estimating capabilities">
           {[
@@ -93,6 +87,7 @@ export default function Home() {
           ))}
         </ul>
       </div>
+
       <section id="services" className="section container">
         <div className="home-heading">
           <p className="eyebrow">The support you need</p>
@@ -115,6 +110,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+
       <section id="trades" className="home-trades">
         <div className="container">
           <div className="home-heading">
@@ -139,12 +135,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <section
         id="deliverables"
         className="section container split home-deliverables"
       >
         <div>
-          <p className="eyebrow">Quantities, costs & scope</p>
+          <p className="eyebrow">Quantities, costs &amp; scope</p>
           <h2>Understand What Your Estimate Includes</h2>
           <p>
             Know what you are ordering before the estimating work starts. Your
@@ -163,14 +160,14 @@ export default function Home() {
             </dd>
           </div>
           <div>
-            <dt>Material & labor pricing</dt>
+            <dt>Material &amp; labor pricing</dt>
             <dd>
               Cost estimates where ordered, alongside the quantities included in
               the quotation.
             </dd>
           </div>
           <div>
-            <dt>Agreed deliverables & format</dt>
+            <dt>Agreed deliverables &amp; format</dt>
             <dd>
               Deliverables and format are confirmed in the quotation. Tell us
               any specific requirements when you enquire.
@@ -178,6 +175,7 @@ export default function Home() {
           </div>
         </dl>
       </section>
+
       <section id="process" className="home-process">
         <div className="container">
           <div className="home-heading">
@@ -197,6 +195,7 @@ export default function Home() {
           </ol>
         </div>
       </section>
+
       <section id="pricing" className="section container split home-pricing">
         <div>
           <p className="eyebrow">Project-specific pricing</p>
@@ -221,6 +220,7 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
       <section className="home-approach">
         <div className="container split">
           <div>
@@ -248,6 +248,7 @@ export default function Home() {
         </div>
         <Software />
       </section>
+
       <section className="coverage container">
         <p className="eyebrow">Project experience</p>
         <h2>Supporting Construction Projects Across the USA</h2>
@@ -258,6 +259,7 @@ export default function Home() {
           enquire so we can review it as part of your scope.
         </p>
       </section>
+
       <section id="faq" className="section container faq-section">
         <div>
           <p className="eyebrow">Before you send your plans</p>
@@ -269,6 +271,7 @@ export default function Home() {
         </div>
         <FAQ items={homepageFaqs} />
       </section>
+
       <section id="quote" className="home-quote">
         <div className="container home-quote-grid">
           <div className="quote-introduction">
@@ -292,6 +295,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <JsonLd
         value={{
           "@context": "https://schema.org",

@@ -9,22 +9,24 @@ export const metadata = pageMetadata(
 export default function Page() {
   return (
     <>
-      <div className="container">
-        <Breadcrumbs label="About" path="/about/" />
+      <div className="page-hero-band">
+        <div className="container">
+          <Breadcrumbs label="About" path="/about/" />
+        </div>
+        <section className="inner-hero container">
+          <p className="eyebrow">About Good Estimating LLC</p>
+          <h1>
+            Focused on the details
+            <br />
+            <em>behind your bid.</em>
+          </h1>
+          <p className="lead">
+            We provide construction quantity takeoffs and material and labor cost
+            estimates for US contractors, with primary expertise in mechanical,
+            electrical and plumbing.
+          </p>
+        </section>
       </div>
-      <section className="inner-hero container">
-        <p className="eyebrow">About Good Estimating LLC</p>
-        <h1>
-          Focused on the details
-          <br />
-          <em>behind your bid.</em>
-        </h1>
-        <p className="lead">
-          We provide construction quantity takeoffs and material and labor cost
-          estimates for US contractors, with primary expertise in mechanical,
-          electrical and plumbing.
-        </p>
-      </section>
       <section className="scope-section">
         <div className="container split">
           <h2>
