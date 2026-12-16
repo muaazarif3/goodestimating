@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, Lock, Upload } from "lucide-react";
 import { business } from "@/content/business";
 
 const subscribe = () => () => {};
@@ -13,13 +15,6 @@ const PROJECT_TYPES = [
   "Renovation / Tenant Improvement",
   "Civil / Infrastructure",
   "Other",
-] as const;
-
-const SERVICES = [
-  "Cost Estimating",
-  "Material Takeoffs",
-  "Quantity Takeoffs",
-  "BOQ Preparation",
 ] as const;
 
 export function HeroQuoteForm() {
@@ -57,10 +52,6 @@ export function HeroQuoteForm() {
     const fullName = String(data.get("fullName") ?? "").trim();
     const workEmail = String(data.get("workEmail") ?? "").trim();
     const projectType = String(data.get("projectType") ?? "").trim();
-    const services = data
-      .getAll("services")
-      .map(String)
-      .filter((s) => (SERVICES as readonly string[]).includes(s));
 
     if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
       setError("Please enter your full name and a valid work email.");
@@ -79,7 +70,6 @@ export function HeroQuoteForm() {
       `Full Name: ${fullName}`,
       `Work Email: ${workEmail}`,
       `Project Type: ${projectType || "Not specified"}`,
-      `Service Needed: ${services.length ? services.join(", ") : "Not specified"}`,
       `Plans / Attachments: ${filesNote}`,
     ].join("\n");
 
@@ -104,6 +94,7 @@ export function HeroQuoteForm() {
 
   return (
     <form
+      id="hero-quote-form"
       className="hero-quote-form"
       onSubmit={handleSubmit}
       onChange={() => {
@@ -114,25 +105,23 @@ export function HeroQuoteForm() {
     >
       <div className="hq-row">
         <label className="hq-field">
-          <span className="hq-label">
-            Full Name <span className="hq-req" aria-hidden="true">*</span>
-          </span>
+          <span className="hq-label">Full Name</span>
           <input
             name="fullName"
             type="text"
             autoComplete="name"
+            placeholder="John Carter"
             required
             maxLength={200}
           />
         </label>
         <label className="hq-field">
-          <span className="hq-label">
-            Work Email <span className="hq-req" aria-hidden="true">*</span>
-          </span>
+          <span className="hq-label">Work Email</span>
           <input
             name="workEmail"
             type="email"
             autoComplete="email"
+            placeholder="john@company.com"
             required
             maxLength={200}
           />
@@ -143,101 +132,69 @@ export function HeroQuoteForm() {
         <span className="hq-label">Project Type</span>
         <div className="hq-select-wrap">
           <select name="projectType" defaultValue="">
-            <option value="">Select a project type</option>
+            <option value="">Select project type</option>
             {PROJECT_TYPES.map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
             ))}
           </select>
-          <svg
+          <ChevronDown
+            size={17}
+            strokeWidth={2}
             className="hq-select-chevron"
-            viewBox="0 0 20 20"
-            fill="none"
             aria-hidden="true"
-          >
-            <path
-              d="M5.5 7.5L10 12L14.5 7.5"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          />
         </div>
       </label>
 
-      <fieldset className="hq-services">
-        <legend className="hq-label">Service Needed</legend>
-        <div className="hq-checks">
-          {SERVICES.map((service) => (
-            <label key={service} className="hq-check">
-              <input type="checkbox" name="services" value={service} />
-              <span>{service}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div
-        className={`hq-dropzone${isDragging ? " is-dragging" : ""}`}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setIsDragging(true);
-        }}
-        onDragLeave={() => setIsDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setIsDragging(false);
-          addFileList(e.dataTransfer.files);
-        }}
-        onClick={() => fileInputRef.current?.click()}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
+      <div className="hq-field">
+        <span className="hq-label">Upload Plans (PDF, DWG, DXF, ZIP)</span>
+        <div
+          className={`hq-dropzone${isDragging ? " is-dragging" : ""}`}
+          onDragOver={(e) => {
             e.preventDefault();
-            fileInputRef.current?.click();
-          }
-        }}
-        aria-label="Attach PDF, CAD, DWG, or specs"
-      >
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept=".pdf,.dwg,.dxf,.cad,.doc,.docx,.xls,.xlsx,.zip,.png,.jpg,.jpeg"
-          className="hq-file-input"
-          tabIndex={-1}
-          onChange={(e) => {
-            addFileList(e.target.files);
-            e.target.value = "";
+            setIsDragging(true);
           }}
-        />
-        <span className="hq-upload-row">
-          <svg
-            className="hq-upload-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            addFileList(e.dataTransfer.files);
+          }}
+          onClick={() => fileInputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              fileInputRef.current?.click();
+            }
+          }}
+          aria-label="Upload Plans (PDF, DWG, DXF, ZIP)"
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept=".pdf,.dwg,.dxf,.zip"
+            className="hq-file-input"
+            tabIndex={-1}
+            onChange={(e) => {
+              addFileList(e.target.files);
+              e.target.value = "";
+            }}
+          />
+          <span className="hq-upload-row">
+            <Upload
+              size={18}
+              strokeWidth={2.1}
+              className="hq-upload-icon"
+              aria-hidden="true"
             />
-            <path
-              d="M4 15.5V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V15.5"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span>Attach PDF, CAD, DWG, or specs</span>
-        </span>
+            <span>PDF, DWG, DXF, ZIP</span>
+          </span>
+        </div>
       </div>
 
       {files.length > 0 && (
@@ -263,9 +220,20 @@ export function HeroQuoteForm() {
         </p>
       )}
 
-      <button className="button hq-submit" type="submit" disabled={!ready}>
-        Request a Free Quote <span aria-hidden="true">→</span>
+      <button className="hq-submit" type="submit" disabled={!ready}>
+        <span>Get My Free Quote</span>
+        <span className="hq-submit-circle" aria-hidden="true">
+          <ArrowUpRight size={17} strokeWidth={2.4} />
+        </span>
       </button>
+
+      <p className="hq-footer">
+        <Lock size={12} strokeWidth={2.2} aria-hidden="true" />
+        <span>
+          Your plans remain confidential.{" "}
+          <Link href="/contact/">Privacy Policy.</Link>
+        </span>
+      </p>
 
       {result && (
         <div className="hq-result" ref={resultRef} tabIndex={-1}>

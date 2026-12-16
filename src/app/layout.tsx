@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { business } from "@/content/business";
 import { Header, Footer } from "@/components/shared";
+import { CustomCursor, SmoothScroll } from "@/components/animation";
 import { indexable, JsonLd } from "@/lib/seo";
 import { archivo, jetbrainsMono } from "./fonts";
 import "./globals.css";
@@ -31,6 +32,8 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <SmoothScroll enabled />
+        <CustomCursor />
         <Header />
         <main id="main">{children}</main>
         <Footer />

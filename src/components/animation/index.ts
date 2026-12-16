@@ -15,3 +15,5 @@ export { Marquee } from "./marquee";
 export { PageTransition } from "./page-transition";
 export { Preloader } from "./preloader";
 export { SmoothScroll, getLenis } from "./smooth-scroll";
+export { CustomCursor } from "./custom-cursor";
+export { NavbarMotion } from "./navbar-motion";

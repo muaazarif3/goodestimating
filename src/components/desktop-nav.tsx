@@ -9,6 +9,7 @@ export function DesktopNav() {
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
+    if (href === "/about/") return pathname.startsWith("/about");
     if (href === "/contact/") return pathname.startsWith("/contact");
     if (href === "/#trades") {
       return pathname.startsWith("/mechanical-estimating-services");

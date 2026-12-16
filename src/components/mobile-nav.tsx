@@ -1,8 +1,10 @@
 "use client";
+
 import Link from "next/link";
 import { useRef } from "react";
+import { Menu } from "lucide-react";
 import { navigation } from "@/content/navigation";
-import { sampleHref } from "@/content/business";
+import { business, sampleHref } from "@/content/business";
 
 export function MobileNav() {
   const details = useRef<HTMLDetailsElement>(null);
@@ -17,8 +19,9 @@ export function MobileNav() {
         }
       }}
     >
-      <summary>
-        Menu <span aria-hidden="true">☰</span>
+      <summary aria-label="Toggle menu">
+        <Menu size={18} strokeWidth={2.2} aria-hidden="true" />
+        <span>Menu</span>
       </summary>
       <nav
         aria-label="Mobile navigation"
@@ -32,12 +35,14 @@ export function MobileNav() {
             {item.label}
           </Link>
         ))}
-        <Link href="/about/">About</Link>
         <Link href="/mechanical-estimating-services/">
           Mechanical estimating
         </Link>
         <a href={sampleHref}>View Sample ↗</a>
-        <Link href="/get-a-quote/">Request a Quote ↗</Link>
+        <a href={business.tel}>Call {business.phone}</a>
+        <Link href="/get-a-quote/" className="mobile-nav-cta">
+          Get a Quote ↗
+        </Link>
       </nav>
     </details>
   );

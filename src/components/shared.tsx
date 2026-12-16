@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
+import { NavbarMotion } from "./animation/navbar-motion";
 import { business, sampleHref } from "@/content/business";
 
 export function Wordmark() {
@@ -12,7 +14,7 @@ export function Wordmark() {
         alt="Good Estimating LLC"
         width={2400}
         height={1878}
-        sizes="(max-width: 600px) 96px, 124px"
+        sizes="(max-width: 600px) 84px, 108px"
         className="brand-logo"
         priority
       />
@@ -23,13 +25,31 @@ export function Wordmark() {
 export function Header() {
   return (
     <header className="header">
-      <div className="container header-inner">
-        <Wordmark />
-        <DesktopNav />
-        <a className="button header-cta" href={sampleHref}>
-          View Sample
-        </a>
-        <MobileNav />
+      <div className="container">
+        <NavbarMotion>
+          <div className="header-bar">
+            <Wordmark />
+            <DesktopNav />
+            <div className="header-actions">
+              <a className="header-phone" href={business.tel}>
+                <span className="header-phone-icon" aria-hidden="true">
+                  <Phone size={16} strokeWidth={2.2} />
+                </span>
+                <span className="header-phone-text">
+                  <span className="header-phone-label">24/7 EXPERT LINE</span>
+                  <span className="header-phone-number">{business.phone}</span>
+                </span>
+              </a>
+              <Link className="header-quote-btn" href="/get-a-quote/">
+                <span>Get a Quote</span>
+                <span className="header-quote-circle" aria-hidden="true">
+                  <ArrowUpRight size={17} strokeWidth={2.4} />
+                </span>
+              </Link>
+            </div>
+            <MobileNav />
+          </div>
+        </NavbarMotion>
       </div>
     </header>
   );

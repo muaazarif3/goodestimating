@@ -36,7 +36,7 @@ export function SmoothScroll({ enabled = false, options }: SmoothScrollProps) {
       lerp: 0.1,
       smoothWheel: true,
       syncTouch: false,
-      anchors: { offset: -28 },
+      anchors: { offset: -104 },
       autoRaf: false,
       ...optionsRef.current,
     });
