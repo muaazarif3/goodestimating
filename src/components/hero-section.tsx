@@ -180,11 +180,16 @@ export function HeroSection() {
           className="hero-quote-card"
           aria-labelledby="enquiry-title"
         >
-          <h2 id="enquiry-title">Tell us what you&apos;re building.</h2>
-          <p className="hero-quote-sub">
-            Get a fixed price and delivery date.
-          </p>
-          <HeroQuoteForm />
+          <div className="hq-card-header">
+            <div>
+              <p className="hq-card-eyebrow">PROJECT SCOPE SUBMISSION</p>
+              <h2 id="enquiry-title">Submit Plans for a Project Quote</h2>
+            </div>
+            <span className="hq-card-badge">PDF • CAD • DWG</span>
+          </div>
+          <div className="hq-card-body">
+            <HeroQuoteForm />
+          </div>
         </aside>
       </div>
     </section>

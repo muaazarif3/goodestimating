@@ -25,7 +25,7 @@ export function Wordmark() {
 export function Header() {
   return (
     <header className="header">
-      <div className="container">
+      <div className="header-container">
         <NavbarMotion>
           <div className="header-bar">
             <Wordmark />
