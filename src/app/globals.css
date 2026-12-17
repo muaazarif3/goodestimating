@@ -137,7 +137,7 @@ html {
 body {
   margin: 0;
   color: var(--color-text);
-  background: var(--color-white);
+  background: var(--color-bg);
   font-family: var(--font-primary);
   font-size: var(--fs-body);
   font-weight: var(--fw-regular);
@@ -429,7 +429,7 @@ section[id] {
   left: 0;
   right: 0;
   z-index: 50;
-  padding-top: 16px;
+  padding-top: 10px;
   pointer-events: none;
 }
 
@@ -1391,27 +1391,88 @@ input[type="checkbox"] {
 
 /* ==========================================================================
    Animation infrastructure (used by src/components/animation/*)
+   SEO-safe: sections are never hidden via CSS before hydration.
    ========================================================================== */
-
-/* Pre-hydration hiding: only when JS is present and motion is allowed.
-   A CSS failsafe reveals content if JS never initialises the element. */
-@media (prefers-reduced-motion: no-preference) {
-  .js-anim [data-anim]:not([data-anim-ready]) {
-    opacity: 0;
-    animation: anim-failsafe 0s linear 3s forwards;
-  }
-}
-
-@keyframes anim-failsafe {
-  to {
-    opacity: 1;
-  }
-}
 
 /* Masked line reveal wrapper produced by SplitText ({ mask: "lines" }) */
 [data-anim-text] .split-line-mask,
 [data-anim-text] .line-mask {
   overflow: hidden;
+}
+
+/* Magnetic liquid-fill button parent (components/animation/magnetic-button.tsx) */
+.mag-btn-host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.mag-btn-host.is-full {
+  display: block;
+  width: 100%;
+}
+
+.mag-btn-host > a,
+.mag-btn-host > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.mag-btn-host > a > *,
+.mag-btn-host > button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mag-btn-host > a::before,
+.mag-btn-host > button::before {
+  content: "";
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.mag-btn-host[data-fill="accent"] > a::before,
+.mag-btn-host[data-fill="accent"] > button::before {
+  background: var(--color-accent);
+}
+
+.mag-btn-host[data-fill="dark"] > a::before,
+.mag-btn-host[data-fill="dark"] > button::before {
+  background: var(--color-primary-dark);
+}
+
+.mag-btn-host > a:hover::before,
+.mag-btn-host > button:hover::before,
+.mag-btn-host > a:focus-visible::before,
+.mag-btn-host > button:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.mag-btn-host[data-fill="accent"] > a:hover,
+.mag-btn-host[data-fill="accent"] > button:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-on-dark);
+}
+
+.mag-btn-host[data-fill="accent"] > a:hover .header-quote-circle,
+.mag-btn-host[data-fill="accent"] > a:hover .about-cta-circle {
+  background: rgb(23 23 23 / 0.32);
+}
+
+.mag-btn-host[data-fill="dark"] > a:hover,
+.mag-btn-host[data-fill="dark"] > button:hover {
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  border-color: var(--color-primary-dark);
 }
 
 /* Button hover animation: accent fill slides up behind the label */

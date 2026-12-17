@@ -2,11 +2,15 @@ import Link from "next/link";
 import { FAQ, Software } from "@/components/shared";
 import { QuoteForm } from "@/components/quote-form";
 import { HeroSection } from "@/components/hero-section";
-import { Reveal } from "@/components/animation";
-import { business, sampleHref } from "@/content/business";
+import { AboutSection } from "@/components/about-section";
+import { StatsBanner } from "@/components/stats-banner";
+import { ServicesShowcase } from "@/components/services-showcase";
+import { TradesShowcase } from "@/components/trades-showcase";
+import { WhoWeServe } from "@/components/who-we-serve";
+import { DeliverablesSection } from "@/components/deliverables-section";
+import { MagneticButton, Reveal } from "@/components/animation";
+import { business } from "@/content/business";
 import {
-  coreServices,
-  priorityTrades,
   processSteps,
   homepageFaqs,
 } from "@/content/homepage";
@@ -23,118 +27,12 @@ export default function Home() {
   return (
     <div className="homepage">
       <HeroSection />
-
-      <div className="capability-strip">
-        <ul className="container" aria-label="Estimating capabilities">
-          {[
-            "Mechanical, Electrical & Plumbing",
-            "Quantity Takeoffs",
-            "Material & Labor Estimates",
-            "Project-Specific Quotes",
-          ].map((text) => (
-            <li key={text}>
-              <span aria-hidden="true">✦</span>
-              {text}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <section id="services" className="section container">
-        <Reveal variant="fade-up" className="home-heading">
-          <p className="eyebrow">The support you need</p>
-          <h2>Construction Estimating Support for Your Project Scope</h2>
-          <p>
-            Start with the work you need measured or priced. We confirm the
-            included trades and deliverables before proceeding.
-          </p>
-        </Reveal>
-        <Reveal
-          variant="card"
-          staggerChildren
-          className="core-services"
-        >
-          {coreServices.map((service, index) => (
-            <article key={service.title}>
-              <span className="service-number">0{index + 1}</span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <Link className="text-link" href={service.href}>
-                {service.link} <span aria-hidden="true">↗</span>
-              </Link>
-            </article>
-          ))}
-        </Reveal>
-      </section>
-
-      <section id="trades" className="home-trades">
-        <div className="container">
-          <Reveal variant="fade-up" className="home-heading">
-            <p className="eyebrow">Our priority trades</p>
-            <h2>Mechanical, Electrical &amp; Plumbing Estimating</h2>
-            <p>
-              Each trade is reviewed against your supplied plans and agreed
-              scope. Not every project includes every system.
-            </p>
-          </Reveal>
-          <Reveal
-            variant="fade-up"
-            staggerChildren
-            className="service-list"
-          >
-            {priorityTrades.map((trade, index) => (
-              <article className="service-row" key={trade.name}>
-                <span className="service-number">0{index + 1}</span>
-                <h3>{trade.name}</h3>
-                <p>{trade.description}</p>
-                <Link href={trade.href}>
-                  {trade.link} <span aria-hidden="true">↗</span>
-                </Link>
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        id="deliverables"
-        className="section container split home-deliverables"
-      >
-        <Reveal variant="fade-up">
-          <p className="eyebrow">Quantities, costs &amp; scope</p>
-          <h2>Understand What Your Estimate Includes</h2>
-          <p>
-            Know what you are ordering before the estimating work starts. Your
-            quotation defines the deliverables for your project.
-          </p>
-          <a className="text-link" href={sampleHref}>
-            Request a Sample <span aria-hidden="true">↗</span>
-          </a>
-        </Reveal>
-        <Reveal as="dl" variant="fade-up" staggerChildren className="deliverable-list">
-          <div>
-            <dt>Itemized quantities</dt>
-            <dd>
-              Measured quantities for the agreed scope, based on the supplied
-              project information.
-            </dd>
-          </div>
-          <div>
-            <dt>Material &amp; labor pricing</dt>
-            <dd>
-              Cost estimates where ordered, alongside the quantities included in
-              the quotation.
-            </dd>
-          </div>
-          <div>
-            <dt>Agreed deliverables &amp; format</dt>
-            <dd>
-              Deliverables and format are confirmed in the quotation. Tell us
-              any specific requirements when you enquire.
-            </dd>
-          </div>
-        </Reveal>
-      </section>
+      <StatsBanner />
+      <AboutSection />
+      <ServicesShowcase />
+      <TradesShowcase />
+      <WhoWeServe />
+      <DeliverablesSection />
 
       <section id="process" className="home-process">
         <div className="container">
@@ -160,9 +58,11 @@ export default function Home() {
         <Reveal variant="fade-up">
           <p className="eyebrow">Project-specific pricing</p>
           <h2>Estimating Fees Based on Your Project Scope</h2>
-          <a className="button" href="#quote">
-            Request Project Pricing <span aria-hidden="true">↗</span>
-          </a>
+          <MagneticButton fill="dark">
+            <a className="button" href="#quote">
+              Request Project Pricing <span aria-hidden="true">↗</span>
+            </a>
+          </MagneticButton>
         </Reveal>
         <Reveal variant="fade-up" delay={0.1}>
           <p className="lead">

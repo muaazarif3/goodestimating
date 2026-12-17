@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" fill="none">
+  <rect width="840" height="420" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="420" fill="url(#g)"/>
+  <!-- AHU Unit & Rectangular Supply/Return Ductwork -->
+  <g stroke="#e8e6df" stroke-opacity="0.4" stroke-width="2">
+    <rect x="86" y="146" width="136" height="128" rx="4" fill="#ffffff" fill-opacity="0.06"/>
+    <circle cx="154" cy="210" r="34"/>
+    <path d="M130 186L178 234M178 186L130 234"/>
+    <rect x="222" y="176" width="528" height="34" rx="2"/>
+    <rect x="222" y="232" width="380" height="24" rx="2"/>
+  </g>
+  <!-- Highlighted Branch Ducts & Ceiling Diffusers -->
+  <g stroke="#ff641e" stroke-width="2.4">
+    <path d="M340 176V110M500 176V110M660 176V110"/>
+    <rect x="312" y="76" width="56" height="34" rx="2" fill="#ff641e" fill-opacity="0.16"/>
+    <rect x="472" y="76" width="56" height="34" rx="2" fill="#ff641e" fill-opacity="0.16"/>
+    <rect x="632" y="76" width="56" height="34" rx="2" fill="#ff641e" fill-opacity="0.16"/>
+    <path d="M312 76L368 110M368 76L312 110M472 76L528 110M528 76L472 110M632 76L688 110M688 76L632 110" stroke-opacity="0.65" stroke-width="1.4"/>
+    <path d="M396 256V324M548 256V324"/>
+    <circle cx="396" cy="324" r="8" fill="#131619"/>
+    <circle cx="548" cy="324" r="8" fill="#131619"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" fill="none">
+  <rect width="840" height="240" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="240" fill="url(#g)"/>
+  <!-- Multi-Layer Flat Roof Assembly: Metal Deck + Rigid Insulation + Membrane -->
+  <g stroke="#e8e6df" stroke-opacity="0.38" stroke-width="1.8">
+    <!-- Corrugated Deck -->
+    <path d="M56 196H96L108 172H148L160 196H200L212 172H252L264 196H304L316 172H356L368 196H408L420 172H460L472 196H512L524 172H564L576 196H616L628 172H668L680 196H720L732 172H784"/>
+    <!-- Insulation Boards -->
+    <rect x="64" y="106" width="232" height="58" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="304" y="106" width="232" height="58" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="544" y="106" width="232" height="58" fill="#ffffff" fill-opacity="0.05"/>
+  </g>
+  <!-- Highlighted TPO Waterproofing Membrane & Parapet Flashing -->
+  <g stroke="#ff641e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 44V94H784V44"/>
+    <path d="M180 94V168M420 94V168M660 94V168" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <circle cx="180" cy="94" r="5" fill="#131619"/>
+    <circle cx="420" cy="94" r="5" fill="#131619"/>
+    <circle cx="660" cy="94" r="5" fill="#131619"/>
+  </g>
+</svg>

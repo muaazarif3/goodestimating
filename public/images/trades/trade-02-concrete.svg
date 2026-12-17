@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" fill="none">
+  <rect width="840" height="240" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="240" fill="url(#g)"/>
+  <!-- Footing, Slab & Column Section with Formwork -->
+  <g stroke="#e8e6df" stroke-opacity="0.4" stroke-width="2">
+    <path d="M56 176H240V128H356V176H520V128H636V176H784V206H56Z" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="272" y="42" width="52" height="86" fill="#ffffff" fill-opacity="0.06"/>
+    <rect x="552" y="42" width="52" height="86" fill="#ffffff" fill-opacity="0.06"/>
+  </g>
+  <!-- Highlighted Rebar Cage & Longitudinal Steel -->
+  <g stroke="#ff641e" stroke-width="2.2">
+    <path d="M76 190H764"/>
+    <path d="M286 48V186M310 48V186M566 48V186M590 48V186"/>
+    <path d="M280 72H316M280 96H316M280 120H316M560 72H596M560 96H596M560 120H596" stroke-width="1.6"/>
+    <circle cx="140" cy="190" r="4" fill="#ff641e"/>
+    <circle cx="438" cy="190" r="4" fill="#ff641e"/>
+    <circle cx="700" cy="190" r="4" fill="#ff641e"/>
+  </g>
+</svg>

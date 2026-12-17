@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" fill="none">
+  <rect width="840" height="240" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="240" fill="url(#g)"/>
+  <!-- Topographic Cut & Fill Grade Contours + Utility Trench -->
+  <path d="M0 168C120 120 220 185 360 132C490 82 610 154 740 102L840 80" stroke="#e8e6df" stroke-opacity="0.38" stroke-width="2"/>
+  <path d="M0 198C140 156 260 208 400 164C540 122 650 176 840 132" stroke="#e8e6df" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Cut/Fill Elevation Datum + Orange Grading Profile & Utility Pipe -->
+  <path d="M40 140H800" stroke="#ffffff" stroke-opacity="0.22" stroke-dasharray="6 5" stroke-width="1.2"/>
+  <path d="M60 140L190 96L370 96L470 168L680 168L780 112" stroke="#ff641e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M190 96V140M370 96V140M470 140V168M680 140V168" stroke="#ff641e" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <circle cx="190" cy="96" r="5" fill="#131619" stroke="#ff641e" stroke-width="2.2"/>
+  <circle cx="370" cy="96" r="5" fill="#131619" stroke="#ff641e" stroke-width="2.2"/>
+  <circle cx="470" cy="168" r="5" fill="#131619" stroke="#ff641e" stroke-width="2.2"/>
+  <circle cx="680" cy="168" r="5" fill="#131619" stroke="#ff641e" stroke-width="2.2"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" fill="none">
+  <rect width="840" height="420" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="420" fill="url(#g)"/>
+  <!-- Switchgear Panels & Parallel EMT Conduit Runs -->
+  <g stroke="#e8e6df" stroke-opacity="0.38" stroke-width="2">
+    <rect x="92" y="128" width="110" height="196" rx="4" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="218" y="128" width="110" height="196" rx="4" fill="#ffffff" fill-opacity="0.05"/>
+    <path d="M114 166H180M114 196H180M114 226H180M240 166H306M240 196H306M240 226H306"/>
+  </g>
+  <!-- Highlighted Feeder Conduits & Lighting Circuits -->
+  <g stroke="#ff641e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 128V84H732V164"/>
+    <path d="M272 128V104H692V232"/>
+    <path d="M328 216H640V304"/>
+    <circle cx="516" cy="84" r="8" fill="#131619"/>
+    <circle cx="732" cy="164" r="10" fill="#ff641e" fill-opacity="0.25"/>
+    <circle cx="692" cy="232" r="10" fill="#ff641e" fill-opacity="0.25"/>
+    <circle cx="640" cy="304" r="10" fill="#ff641e" fill-opacity="0.25"/>
+  </g>
+</svg>

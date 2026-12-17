@@ -1,16 +1,24 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { gsap, SplitText, useGSAP } from "@/lib/animation/gsap";
 import { DURATION, EASE, STAGGER } from "@/lib/animation/config";
-import { motionSafe } from "@/lib/animation/effects";
+import { motionSafe, prefersReducedMotion } from "@/lib/animation/effects";
+import { MagneticButton } from "@/components/animation";
 import { HeroQuoteForm } from "./hero-quote-form";
 
-const HERO_STATS = [
-  { value: "24–48 hrs", label: "Turnaround" },
-  { value: "2", label: "Estimator Reviews" },
-  { value: "$0", label: "Quote Cost" },
+const HERO_TIMINGS = [
+  {
+    num: "01",
+    heading: "First reply",
+    detail: "15 to 30 minutes during business hours",
+  },
+  {
+    num: "02",
+    heading: "Estimate in",
+    detail: "24 to 48 hours",
+  },
 ] as const;
 
 export function HeroSection() {
@@ -18,6 +26,15 @@ export function HeroSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const ambientGlowRef = useRef<HTMLDivElement>(null);
   const followGlowRef = useRef<HTMLDivElement>(null);
+  const [activeTiming, setActiveTiming] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const id = window.setInterval(() => {
+      setActiveTiming((prev) => (prev === 0 ? 1 : 0));
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, []);
 
   useGSAP(
     () => {
@@ -93,22 +110,22 @@ export function HeroSection() {
           },
         });
 
-        // 4. Staggered reveal for hero copy, actions, stats, and quote card
+        // 4. Staggered reveal for hero copy, actions, timings, and quote card
         const tl = gsap.timeline({ defaults: { ease: EASE.default } });
         tl.from(".hero-stagger", {
-          y: 26,
+          y: 24,
           autoAlpha: 0,
           duration: DURATION.fadeUp,
-          stagger: 0.09,
+          stagger: 0.08,
           delay: 0.08,
         }).from(
           ".hero-quote-card",
           {
-            y: 34,
+            y: 30,
             autoAlpha: 0,
             duration: DURATION.card,
           },
-          0.22,
+          0.2,
         );
 
         return () => {
@@ -154,26 +171,43 @@ export function HeroSection() {
           </p>
 
           <div className="hero-actions hero-stagger">
-            <a className="hero-cta-primary" href="#hero-quote-form">
-              <span>Get My Free Quote</span>
-              <span className="hero-cta-circle" aria-hidden="true">
-                <ArrowUpRight size={17} strokeWidth={2.4} />
-              </span>
-            </a>
+            <MagneticButton fill="dark">
+              <a className="hero-cta-primary" href="#hero-quote-form">
+                <span>Get My Free Quote</span>
+                <span className="hero-cta-circle" aria-hidden="true">
+                  <ArrowUpRight size={17} strokeWidth={2.4} />
+                </span>
+              </a>
+            </MagneticButton>
             <a className="hero-cta-secondary" href="#deliverables">
               <span>See What&apos;s Included</span>
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </a>
           </div>
 
-          <dl className="hero-stats hero-stagger">
-            {HERO_STATS.map((stat) => (
-              <div key={stat.label} className="hero-stat">
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="hero-timings hero-stagger">
+            {HERO_TIMINGS.map((item, index) => {
+              const isActive = activeTiming === index;
+              return (
+                <button
+                  key={item.num}
+                  type="button"
+                  className={`hero-timing-item${isActive ? " is-active" : ""}`}
+                  onClick={() => setActiveTiming(index)}
+                  onMouseEnter={() => setActiveTiming(index)}
+                >
+                  <span className="hero-timing-head">
+                    <span className="hero-timing-num">{item.num}</span>
+                    <span className="hero-timing-title">{item.heading}</span>
+                  </span>
+                  <span className="hero-timing-track" aria-hidden="true">
+                    <span className="hero-timing-fill" />
+                  </span>
+                  <span className="hero-timing-detail">{item.detail}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <aside

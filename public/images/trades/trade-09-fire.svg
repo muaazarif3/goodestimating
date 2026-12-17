@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" fill="none">
+  <rect width="840" height="240" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="240" fill="url(#g)"/>
+  <!-- Fire Sprinkler Standpipe Riser, Main Header & Branch Coverage -->
+  <g stroke="#e8e6df" stroke-opacity="0.38" stroke-width="2.4">
+    <path d="M112 40V208"/>
+    <rect x="94" y="132" width="36" height="32" rx="4" fill="#ffffff" fill-opacity="0.06"/>
+    <path d="M112 72H764"/>
+  </g>
+  <!-- Highlighted Orange Sprinkler Heads & Spray Coverage Arcs -->
+  <g stroke="#ff641e" stroke-width="2.4" stroke-linecap="round">
+    <path d="M248 72V112M420 72V112M592 72V112M728 72V112"/>
+    <circle cx="248" cy="116" r="5" fill="#ff641e"/>
+    <circle cx="420" cy="116" r="5" fill="#ff641e"/>
+    <circle cx="592" cy="116" r="5" fill="#ff641e"/>
+    <circle cx="728" cy="116" r="5" fill="#ff641e"/>
+    <path d="M196 172A64 64 0 0 1 300 172M368 172A64 64 0 0 1 472 172M540 172A64 64 0 0 1 644 172" stroke-opacity="0.5" stroke-dasharray="5 5" stroke-width="1.6"/>
+  </g>
+</svg>

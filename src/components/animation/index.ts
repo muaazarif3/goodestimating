@@ -17,3 +17,5 @@ export { Preloader } from "./preloader";
 export { SmoothScroll, getLenis } from "./smooth-scroll";
 export { CustomCursor } from "./custom-cursor";
 export { NavbarMotion } from "./navbar-motion";
+export { ScrollFillText } from "./scroll-fill-text";
+export { MagneticButton } from "./magnetic-button";

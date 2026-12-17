@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" fill="none">
+  <rect width="840" height="240" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="240" fill="url(#g)"/>
+  <!-- Timber Roof Truss & Wall Stud Framing -->
+  <g stroke="#e8e6df" stroke-opacity="0.4" stroke-width="2">
+    <path d="M72 132L420 34L768 132Z" fill="#ffffff" fill-opacity="0.04"/>
+    <path d="M96 132V208M168 132V208M240 132V208M312 132V208M384 132V208M456 132V208M528 132V208M600 132V208M672 132V208M744 132V208"/>
+    <path d="M72 208H768"/>
+  </g>
+  <!-- Highlighted Orange King Post, Web Bracing & Ridge Plate -->
+  <g stroke="#ff641e" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M420 34V132M246 83L332 132L420 68L508 132L594 83"/>
+    <rect x="408" y="28" width="24" height="14" rx="2" fill="#ff641e"/>
+    <circle cx="332" cy="132" r="5" fill="#131619"/>
+    <circle cx="508" cy="132" r="5" fill="#131619"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" fill="none">
+  <rect width="840" height="420" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="420" fill="url(#g)"/>
+  <!-- Domestic Water, Waste & Vent Riser Schematic -->
+  <g stroke="#e8e6df" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 320H744"/>
+    <path d="M200 96V320M420 96V320M640 96V320"/>
+    <rect x="116" y="148" width="52" height="120" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  </g>
+  <!-- Highlighted Supply Mains, Valves & Fixture Branches -->
+  <g stroke="#ff641e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 184H680V268H512"/>
+    <path d="M310 184V116H490V184"/>
+    <circle cx="200" cy="184" r="9" fill="#131619"/>
+    <circle cx="420" cy="184" r="9" fill="#131619"/>
+    <circle cx="640" cy="184" r="9" fill="#131619"/>
+    <circle cx="512" cy="268" r="9" fill="#131619"/>
+  </g>
+</svg>

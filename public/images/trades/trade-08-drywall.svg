@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" fill="none">
+  <rect width="840" height="420" fill="#131619"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="420" fill="url(#g)"/>
+  <!-- Acoustic Ceiling Grid + Metal Stud Partition Framing -->
+  <g stroke="#e8e6df" stroke-opacity="0.35" stroke-width="1.5">
+    <rect x="76" y="72" width="688" height="276" rx="2"/>
+    <path d="M76 136H764M162 72V136M248 72V136M334 72V136M420 72V136M506 72V136M592 72V136M678 72V136"/>
+    <!-- Vertical Metal Studs -->
+    <path d="M132 136V348M188 136V348M244 136V348M300 136V348M356 136V348M412 136V348"/>
+  </g>
+  <!-- Highlighted Gypsum Drywall Sheets + Finish Layers -->
+  <g stroke="#ff641e" stroke-width="2.2">
+    <rect x="412" y="136" width="176" height="212" fill="#ff641e" fill-opacity="0.16"/>
+    <rect x="588" y="136" width="176" height="212" fill="#ff641e" fill-opacity="0.08"/>
+    <path d="M412 242H764" stroke-dasharray="6 5"/>
+    <circle cx="412" cy="188" r="5" fill="#131619"/>
+    <circle cx="588" cy="294" r="5" fill="#131619"/>
+  </g>
+</svg>
